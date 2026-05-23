@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 46% 6%;
+    --foreground: 188 72% 94%;
+    --card: 224 46% 8%;
+    --card-foreground: 188 72% 94%;
+    --popover: 224 46% 8%;
+    --popover-foreground: 188 72% 94%;
+    --primary: 153 87% 60%;
+    --primary-foreground: 224 46% 7%;
+    --secondary: 223 36% 16%;
+    --secondary-foreground: 188 72% 94%;
+    --muted: 222 34% 16%;
+    --muted-foreground: 201 22% 68%;
+    --accent: 190 100% 65%;
+    --accent-foreground: 224 46% 7%;
+    --destructive: 354 100% 68%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 197 64% 22%;
+    --input: 197 64% 22%;
+    --ring: 153 87% 60%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(72, 215, 255, 0.16), transparent 26rem),
+      radial-gradient(circle at 90% 20%, rgba(255, 79, 216, 0.12), transparent 24rem),
+      linear-gradient(180deg, #060913 0%, #080d19 42%, #05070f 100%);
+  }
+
+  ::selection {
+    background: rgba(62, 242, 163, 0.32);
+  }
+}
+
+@layer components {
+  .vault-grid {
+    background-image:
+      linear-gradient(rgba(72, 215, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62, 242, 163, 0.07) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .scanline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(72, 215, 255, 0.12), transparent);
+    animation: scan 5.5s linear infinite;
+  }
+
+  .terminal-text {
+    @apply font-mono text-sm leading-6 text-vault-green;
+  }
+}
